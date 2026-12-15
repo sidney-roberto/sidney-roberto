@@ -8,13 +8,17 @@
 
 Trabalho com processos industriais, qualidade e desenvolvimento de sistemas. Gosto de começar por uma pergunta concreta de quem usa o sistema. Quando uma peça passa duas vezes pelo leitor, por exemplo, como saber se houve uma nova movimentação ou apenas uma segunda leitura?
 
-### MedTrace • Instrumentais cirúrgicos e RFID UHF
+### MedTrace • Rastreabilidade de ativos hospitalares
 
-**Pesquisa em andamento · Ensaios de bancada**
+**Projeto em desenvolvimento · RFID UHF e histórico individual dos ativos**
 
-Investigo como identificar individualmente instrumentais metálicos e conferir o conteúdo de uma caixa cirúrgica fechada. Nos ensaios iniciais, comparei a leitura de microtags em diferentes montagens e observei variações no alcance. Ainda preciso determinar quais fatores explicam essas diferenças e em quais condições a leitura coletiva é confiável.
+Por quais setores um instrumental passou? Em qual caixa estava quando saiu para o centro cirúrgico? Quando voltou à Central de Material e Esterilização (CME) e quais ciclos de processamento foram registrados desde então?
 
-Uma das próximas verificações é retirar uma peça da caixa e deixá-la próxima à estação. Se a estação detectar essa peça e declarar a caixa completa, terá identificado a peça certa no lugar errado. Por isso, quero medir tanto as omissões quanto as falsas confirmações de caixa completa.
+No MedTrace, trabalho para que a equipe possa reconstruir esse percurso por meio de um identificador único para cada item. A proposta é vincular cada movimentação confirmada à data, ao setor de origem, ao destino e ao conjunto do qual o item fazia parte naquele momento. Assim, mesmo que um instrumental mude de caixa, seu histórico individual poderá ser consultado.
+
+O foco inicial são instrumentais cirúrgicos e óticas. Também estudo aplicações para acompanhar ciclos de lavagem de enxovais, registrar movimentações de medicamentos e rastrear outros ativos hospitalares.
+
+**O que já testei** • Comparei a leitura de microtags RFID UHF em diferentes montagens metálicas na bancada. A conferência de caixas fechadas é uma das aplicações em investigação. Ainda preciso validar a leitura coletiva e o registro das movimentações no fluxo hospitalar.
 
 ### Sistema de Gestão da Qualidade (SGQ) e ISO 9001
 
@@ -36,17 +40,17 @@ Fiz um curso de desenvolvimento de aplicativos para Android.
 | Catálogo de produtos | Organizei o fluxo de revisão de imagens e as regras de compatibilidade entre produtos, modelos e anos de fabricação. |
 | Cotação de fretes | Modelei o fluxo entre a solicitação de transporte e a comparação das propostas das transportadoras. |
 
-### Exemplo de raciocínio • Conferência de uma caixa
+### Exemplo de rastreabilidade • Um instrumental, duas caixas
 
-Considere uma caixa com três itens previstos. Os identificadores abaixo são fictícios.
+Neste cenário fictício, a equipe consulta o histórico do instrumental **I-042** após uma troca de caixa.
 
-| Itens previstos | Leituras recebidas | O que o sistema deve informar |
+| Momento | Evento confirmado | Informação preservada |
 | --- | --- | --- |
-| A, B, C | A, B, B | C não foi detectado. A segunda leitura de B não completa a caixa. |
-| A, B, C | A, B, D | C não foi detectado e D estava fora da lista. |
-| A, B, C | A, B, C | A lista coincide. A presença física de cada item dentro da caixa ainda depende da validação da área de leitura. |
+| Segunda, 7h | A CME envia a caixa A ao centro cirúrgico. | O I-042 integrava a caixa A na saída. |
+| Segunda, 13h | A CME confirma o retorno do I-042. | Leituras repetidas da tag correspondem a um único retorno. |
+| Terça, 8h | Após o processamento, a equipe monta a caixa B com o I-042. | A nova associação com B preserva o registro anterior com A. |
 
-Esse exemplo ilustra um requisito de projeto. A taxa de acerto do protótipo ainda precisa ser medida.
+Se surgir uma divergência na caixa A, a equipe poderá consultar a composição daquela saída, mesmo que hoje o I-042 esteja na caixa B.
 
 **Tecnologias que utilizo em projetos** · RFID UHF, NFC, Raspberry Pi, TypeScript, React, Next.js, Node.js e PostgreSQL.
 
@@ -58,13 +62,17 @@ Esse exemplo ilustra um requisito de projeto. A taxa de acerto do protótipo ain
 
 I work on industrial processes, quality management and software development. I like to start with a question from the shop floor. When a reader detects the same part twice, how can we tell whether the part moved again or the reader simply picked it up a second time?
 
-### MedTrace • Surgical instruments and UHF RFID
+### MedTrace • Hospital asset traceability
 
-**Research in progress · Bench testing**
+**Project in development · UHF RFID and individual asset histories**
 
-I am investigating how to identify individual metal instruments and verify the contents of a closed surgical tray. In early bench tests, I compared microtag mounting configurations and observed differences in read range. I still need to isolate the factors behind those differences and determine when bulk reads are reliable.
+Which departments handled a particular instrument? Which tray was it in when it left for the operating room? When did it return to the sterile processing department, and which processing cycles have been recorded since then?
 
-One planned test involves removing an instrument from the tray and placing it near the reader. If the station detects that instrument and reports a complete tray, it has identified the right item in the wrong place. I want to measure both missed reads and false confirmations of complete trays.
+My goal with MedTrace is to help hospital teams reconstruct that journey using a unique identifier for each item. The proposed system would record the date, origin, destination and tray membership for each confirmed transfer. The history would remain with the instrument even when it moves to a different tray.
+
+The initial focus is on surgical instruments and endoscopic optics. I am also exploring ways to track laundry cycles for hospital linens, record medication movements and trace other hospital assets.
+
+**Bench testing so far** • I have compared UHF RFID microtag performance across different metal mounting configurations. Closed-tray verification is one application under investigation. Bulk identification and movement tracking in hospital workflows still require validation.
 
 ### Quality management system (QMS) and ISO 9001
 
@@ -86,16 +94,16 @@ I took a course in Android app development.
 | Product catalog | I designed an image review workflow and compatibility rules for products, vehicle models and model years. |
 | Freight quotations | I mapped the workflow from a shipping request to the comparison of carrier quotes. |
 
-### Worked example • Tray verification
+### Traceability example • One instrument, two trays
 
-Consider a tray with three expected items. The identifiers below are fictional.
+In this fictional scenario, the team looks up the history of instrument **I-042** after a tray change.
 
-| Expected items | Reader output | What the system should report |
+| Time | Confirmed event | Information retained |
 | --- | --- | --- |
-| A, B, C | A, B, B | C was not detected. A second read of B cannot complete the tray. |
-| A, B, C | A, B, D | C was not detected and D was unexpected. |
-| A, B, C | A, B, C | The identifiers match. Confirming physical presence inside the tray still depends on validating the read zone. |
+| Monday, 7 a.m. | Sterile processing sends tray A to the operating room. | I-042 was in tray A at dispatch. |
+| Monday, 1 p.m. | Sterile processing confirms the return of I-042. | Repeated tag reads correspond to one return. |
+| Tuesday, 8 a.m. | After processing, the team places I-042 in tray B. | The new assignment to B preserves the earlier record for A. |
 
-This example illustrates a design requirement. Prototype accuracy remains to be measured.
+If a discrepancy arises with tray A, the team can check its contents at the time of dispatch even though I-042 is now in tray B.
 
 **Technologies I use in projects** · UHF RFID, NFC, Raspberry Pi, TypeScript, React, Next.js, Node.js and PostgreSQL.
