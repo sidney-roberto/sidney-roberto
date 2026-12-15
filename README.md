@@ -16,6 +16,16 @@ Investigo como identificar individualmente instrumentais metálicos e conferir o
 
 Uma das próximas verificações é retirar uma peça da caixa e deixá-la próxima à estação. Se a estação detectar essa peça e declarar a caixa completa, terá identificado a peça certa no lugar errado. Por isso, quero medir tanto as omissões quanto as falsas confirmações de caixa completa.
 
+### Sistema de Gestão da Qualidade (SGQ) e ISO 9001
+
+Trabalho na estruturação de procedimentos e registros de qualidade com base na ISO 9001. Na produção, por exemplo, organizo o fluxo de aprovação da peça piloto e os registros de inspeção que permitem verificar quem liberou o produto e quais critérios foram aplicados. Também atuo na avaliação de fornecedores e no acompanhamento de não conformidades.
+
+Na área de instrumentais cirúrgicos, trabalho com a documentação de produtos, a rotulagem e a rastreabilidade por lote, considerando os requisitos das Resoluções da Diretoria Colegiada (RDCs) da Anvisa aplicáveis a esses produtos.
+
+### Formação complementar
+
+Fiz um curso de desenvolvimento de aplicativos para Android.
+
 ### Outras frentes de trabalho
 
 | Projeto | Minha contribuição |
@@ -55,6 +65,16 @@ I work on industrial processes, quality management and software development. I l
 I am investigating how to identify individual metal instruments and verify the contents of a closed surgical tray. In early bench tests, I compared microtag mounting configurations and observed differences in read range. I still need to isolate the factors behind those differences and determine when bulk reads are reliable.
 
 One planned test involves removing an instrument from the tray and placing it near the reader. If the station detects that instrument and reports a complete tray, it has identified the right item in the wrong place. I want to measure both missed reads and false confirmations of complete trays.
+
+### Quality management system (QMS) and ISO 9001
+
+I develop quality procedures and records based on ISO 9001. In manufacturing, for example, I define how the first sample is approved and how inspection records document who authorized product release and which criteria they applied. I also work on supplier evaluation and follow up on nonconformities.
+
+For surgical instruments, I work on product documentation, labeling and lot traceability, taking into account the applicable resolutions (RDCs) issued by Brazil’s health regulatory agency, Anvisa.
+
+### Additional training
+
+I took a course in Android app development.
 
 ### Other projects
 
